@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Foodie Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Read recipes, food stories, delivery tips, and more on the Foodie blog." />
+  <style>
+    .tag { background: #fef3c7; color: #92400e; font-size: 10px; }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+  <!-- NAV -->
+  <header class="bg-white shadow sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-4">
+        <div class="text-2xl font-bold text-orange-600">FOODIE</div>
+        <nav class="hidden md:flex gap-6 text-sm">
+          <a href="index.html" class="hover:text-orange-500">Home</a>
+          <a href="menu.html" class="hover:text-orange-500">Menu</a>
+          <a href="about.html" class="hover:text-orange-500">About</a>
+          <a href="reviews.html" class="hover:text-orange-500">Reviews</a>
+          <a href="blog.html" class="font-semibold hover:text-orange-500">Blog</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="login.html" class="px-3 py-2 bg-orange-600 text-white rounded-full text-xs">Login</a>
+        <a href="order.html" class="px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-400 text-white rounded-full text-sm shadow">Order Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Featured Post -->
+  <section class="py-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Main feed -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Search + categories -->
+        <div class="flex flex-col sm:flex-row gap-4 items-start">
+          <div class="flex-1 relative">
+            <input id="search" type="text" placeholder="Search posts..." class="w-full border rounded-full px-4 py-3 shadow-sm" />
+            <div class="absolute right-4 top-3 text-gray-400">🔍</div>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button class="px-4 py-2 bg-white border rounded-full text-sm hover:bg-orange-50">Recipes</button>
+            <button class="px-4 py-2 bg-white border rounded-full text-sm hover:bg-orange-50">Healthy Eating</button>
+            <button class="px-4 py-2 bg-white border rounded-full text-sm hover:bg-orange-50">Behind the Scenes</button>
+            <button class="px-4 py-2 bg-white border rounded-full text-sm hover:bg-orange-50">Tips & Tricks</button>
+          </div>
+        </div>
+
+        <!-- Featured post -->
+        <div class="bg-white rounded-xl shadow overflow-hidden flex flex-col md:flex-row">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80" alt="Featured recipe" class="w-full md:w-1/2 object-cover h-64">
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="text-xs uppercase tracking-wide bg-orange-100 text-orange-800 px-3 py-1 rounded-full">Featured</div>
+              <div class="text-xs text-gray-500">Aug 1, 2025 · 5 min read</div>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Top 7 Comfort Foods for Rainy Days in Mumbai</h2>
+            <p class="text-gray-600 mb-4">Rainy days call for warm, flavorful dishes. Discover seven vegetarian comfort foods that perfectly match monsoon cravings and are quick to order.</p>
+            <div class="mt-auto flex gap-4 items-center">
+              <a href="post.html" class="px-5 py-2 bg-orange-500 text-white rounded-full text-sm font-semibold">Read More</a>
+              <div class="text-sm">by <span class="font-semibold">Riya Patel</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Sample post card -->
+          <article class="bg-white rounded-xl shadow overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=400&q=80" alt="Delivery tips" class="w-full h-44 object-cover">
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="text-xs uppercase tracking-wide bg-green-100 text-green-800 px-2 py-1 rounded-full">Tips</div>
+                <div class="text-xs text-gray-500">July 28, 2025 · 3 min read</div>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">How We Keep Your Food Hot & Fresh</h3>
+              <p class="text-sm text-gray-600 mb-4">See the little smart choices behind packaging and routing that ensure every order arrives just right.</p>
+              <div class="mt-auto flex justify-between items-center">
+                <a href="post.html" class="text-orange-600 font-semibold hover:underline">Read More →</a>
+                <div class="text-xs">by Amit Shah</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl shadow overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1605475121294-e8d08e4b0bb5?auto=format&fit=crop&w=400&q=80" alt="Healthy meal" class="w-full h-44 object-cover">
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="text-xs uppercase tracking-wide bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Nutrition</div>
+                <div class="text-xs text-gray-500">July 20, 2025 · 4 min read</div>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">10 Indian Veg Dishes Under 300 Calories</h3>
+              <p class="text-sm text-gray-600 mb-4">Eating healthy doesn’t mean sacrificing flavor. Here are ten satisfying vegetarian dishes that fit your goals.</p>
+              <div class="mt-auto flex justify-between items-center">
+                <a href="post.html" class="text-orange-600 font-semibold hover:underline">Read More →</a>
+                <div class="text-xs">by Riya Patel</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl shadow overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=400&q=80" alt="Chef story" class="w-full h-44 object-cover">
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="text-xs uppercase tracking-wide bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">Story</div>
+                <div class="text-xs text-gray-500">July 10, 2025 · 6 min read</div>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Meet Chef Amit: The Heart Behind Our Paneer Wraps</h3>
+              <p class="text-sm text-gray-600 mb-4">From a home kitchen to a delivery service loved across town—learn about his journey and secret spice mix.</p>
+              <div class="mt-auto flex justify-between items-center">
+                <a href="post.html" class="text-orange-600 font-semibold hover:underline">Read More →</a>
+                <div class="text-xs">by Anita Sharma</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl shadow overflow-hidden flex flex-col">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Seasonal specials" class="w-full h-44 object-cover">
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="text-xs uppercase tracking-wide bg-pink-100 text-pink-800 px-2 py-1 rounded-full">Trend</div>
+                <div class="text-xs text-gray-500">June 30, 2025 · 5 min read</div>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">5 Street Foods We’ve Turned Into Healthy Meals</h3>
+              <p class="text-sm text-gray-600 mb-4">Our take on street favorites that keep flavor high and guilt low.</p>
+              <div class="mt-auto flex justify-between items-center">
+                <a href="post.html" class="text-orange-600 font-semibold hover:underline">Read More →</a>
+                <div class="text-xs">by Swati Kapoor</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center mt-8 gap-2">
+          <button class="px-4 py-2 border rounded-l">Prev</button>
+          <button class="px-4 py-2 border bg-orange-100">1</button>
+          <button class="px-4 py-2 border">2</button>
+          <button class="px-4 py-2 border">3</button>
+          <button class="px-4 py-2 border rounded-r">Next</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-8">
+        <!-- Newsletter -->
+        <div class="bg-white rounded-xl shadow p-6">
+          <h4 class="font-semibold mb-2">Subscribe</h4>
+          <p class="text-sm mb-3">Get weekly recipes and offers.</p>
+          <div class="flex gap-2">
+            <input type="email" placeholder="Email address" class="w-full border rounded px-3 py-2 text-sm" />
+            <button class="px-4 py-2 bg-orange-500 text-white rounded-full text-sm">Subscribe</button>
+          </div>
+        </div>
+
+        <!-- Popular Posts -->
+        <div class="bg-white rounded-xl shadow p-6">
+          <h4 class="font-semibold mb-4">Popular Posts</h4>
+          <div class="space-y-4">
+            <div class="flex gap-3">
+              <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=80&q=80" alt="" class="w-16 h-16 object-cover rounded">
+              <div>
+                <a href="post.html" class="font-semibold hover:underline">10 Indian Veg Dishes Under 300 Calories</a>
+                <div class="text-xs text-gray-500">Jul 20, 2025</div>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=80&q=80" alt="" class="w-16 h-16 object-cover rounded">
+              <div>
+                <a href="post.html" class="font-semibold hover:underline">How We Keep Your Food Hot & Fresh</a>
+                <div class="text-xs text-gray-500">Jul 28, 2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories / Tags -->
+        <div class="bg-white rounded-xl shadow p-6">
+          <h4 class="font-semibold mb-3">Categories</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">Recipes</span>
+            <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">Health</span>
+            <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">Behind the Scenes</span>
+            <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">Tips</span>
+            <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">Chef Stories</span>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-orange-50 rounded-xl p-6 text-center">
+          <h4 class="font-bold mb-2">Craving something?</h4>
+          <p class="text-sm mb-4">Order now and taste the dishes you read about.</p>
+          <a href="order.html" class="inline-block px-6 py-3 bg-orange-500 text-white rounded-full font-semibold">Order Now</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white py-12 mt-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <h3 class="font-bold text-xl mb-2">Foodie</h3>
+        <p class="text-sm">Delicious food delivered fast. Freshness and flavor in every bite—right to your doorstep.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Explore</h4>
+        <ul class="space-y-1 text-sm">
+          <li><a href="index.html" class="hover:underline">Home</a></li>
+          <li><a href="menu.html" class="hover:underline">Menu</a></li>
+          <li><a href="about.html" class="hover:underline">About</a></li>
+          <li><a href="reviews.html" class="hover:underline">Reviews</a></li>
+          <li><a href="blog.html" class="hover:underline">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Contact</h4>
+        <p class="text-sm mb-1">Email: support@foodie.com</p>
+        <p class="text-sm mb-1">Phone: +91 98765 43210</p>
+        <div class="flex gap-3 mt-3">
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">IG</div>
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">FB</div>
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">TW</div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 text-center text-xs text-gray-400">
+      © 2025 Foodie. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        .delicious{
+            min-height: 100vh;
+            background: url(https://static.vecteezy.com/system/resources/previews/033/255/791/non_2x/thai-food-som-tum-spicy-green-papaya-salad-top-view-ai-generated-photo.jpg);
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        nav{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            margin: auto;
+            padding-top: 20px;
+        }
+        .logo{
+            color: #e78f38;
+            font-size: 30px;
+            font-weight: bolder;
+            transition: .3s;
+        }
+        .logo:hover{
+            transform: translate(20px);
+        }
+        nav ul{
+            display: flex;
+            align-items: center;
+        }
+        nav ul li{
+            margin: 0 20px;
+        
+        }
+        nav ul li a{
+            font-size:15px ;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        nav ul li a:hover{
+            color: #e78f38;
+            border-bottom: 20x solid #e78f38;
+        }
+        nav button{
+            background: #e78f38;
+            border: none;
+            color: #fff;
+            padding: 12px 35px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 2rem;
+            transition: .3s;
+        }
+    nav button:hover{
+        scale: .8;
+    }
+    .content{
+        position: absolute;
+        top: 35%;
+        left: 90px;
+
+    }
+
+    h2{
+        font-size: 50px;
+        text-transform: uppercase;
+        color: beige;
+    }
+    p{
+        font-size: 11px;
+        margin-top: 10px;
+        color: azure;
+    }
+    .content button{
+        margin-top: 50px;
+        background-color: #e78f38;
+        border: 2px solid #e78f38;
+        color: #fff;
+        padding: 12px 45px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 2rem;
+        transition: .3s;
+    }
+    .content button:hover{
+        scale: .8;
+    }
+    .content button.Know_more{
+        background: transparent;
+        border: 2px solid #e78f38;
+        color:#e78f38;
+        margin-left: 30px;
+    }
+        .content button.Know_more:hover{
+            background:#e78f38;
+            color: #eee;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="delicious">
+         <nav>
+            <a href="index.html" class="logo">FOODIE</a>
+
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="blog.html">Blog</a></li>
+             </ul>
+             <button>login</button>
+         </nav>
+         <div class="content">
+            <h2>An unforgettable<br> burst of flavours</h2>
+            <p>Indulge in a culinary experience that excites your senses and leaves you craving more.<br> Every bite is a burst of freshness, flavor, and passion, crafted to perfection.<br> Discover dishes that aren’t just meals, but unforgettable moments for your taste buds.</p>
+
+            <button onclick="window.open('menu.html','_blank')">Order Now</button>
+            <button class="Know_more">Know More</button>
+         </div>
+    </div>
+</body>
+</html>

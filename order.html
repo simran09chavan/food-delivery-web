@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #ff4d4d;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    .order-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .order-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .status {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      color: white;
+    }
+    .status.pending { background: #ffa500; }
+    .status.delivered { background: #28a745; }
+    .status.cancelled { background: #dc3545; }
+    .status.out { background: #17a2b8; }
+
+    .order-items {
+      margin-top: 10px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+    .order-items li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    .order-summary {
+      border-top: 1px solid #eee;
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 14px;
+    }
+    .order-summary p {
+      margin: 3px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .order-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .order-actions button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-track { background: #17a2b8; color: white; }
+    .btn-invoice { background: #6c757d; color: white; }
+    .btn-reorder { background: #28a745; color: white; }
+    .btn-cancel { background: #dc3545; color: white; }
+    @media (max-width: 600px) {
+      .order-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>My Orders</h1>
+</header>
+
+<div class="container">
+
+  <!-- Order Card 1 -->
+  <div class="order-card">
+    <div class="order-header">
+      <h2>Order #12345</h2>
+      <span class="status out">Out for Delivery</span>
+    </div>
+    <p><strong>Date:</strong> 02 Aug 2025 | <strong>Restaurant:</strong> Pizza Palace</p>
+
+    <ul class="order-items">
+      <li><span>Margherita Pizza × 1</span> <span>₹299</span></li>
+      <li><span>Garlic Bread × 2</span> <span>₹150</span></li>
+    </ul>
+
+    <div class="order-summary">
+      <p><span>Subtotal:</span> <span>₹449</span></p>
+      <p><span>Delivery:</span> <span>₹40</span></p>
+      <p><strong>Total:</strong> <strong>₹489</strong></p>
+    </div>
+
+    <div class="order-actions">
+      <button class="btn-track">Track Order</button>
+      <button class="btn-invoice">View Invoice</button>
+      <button class="btn-reorder">Reorder</button>
+      <button class="btn-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Order Card 2 -->
+  <div class="order-card">
+    <div class="order-header">
+      <h2>Order #12346</h2>
+      <span class="status delivered">Delivered</span>
+    </div>
+    <p><strong>Date:</strong> 30 Jul 2025 | <strong>Restaurant:</strong> Sushi Central</p>
+
+    <ul class="order-items">
+      <li><span>California Roll × 2</span> <span>₹499</span></li>
+    </ul>
+
+    <div class="order-summary">
+      <p><span>Subtotal:</span> <span>₹499</span></p>
+      <p><span>Delivery:</span> <span>₹0</span></p>
+      <p><strong>Total:</strong> <strong>₹499</strong></p>
+    </div>
+
+    <div class="order-actions">
+      <button class="btn-invoice">View Invoice</button>
+      <button class="btn-reorder">Reorder</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

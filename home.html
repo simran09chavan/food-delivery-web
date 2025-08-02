@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Foodie Delivery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* For small star rating */
+    .star { color: #facc15; }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans leading-normal text-gray-800">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <div class="flex items-center space-x-4">
+        <div class="text-2xl font-bold text-orange-600">FOODIE</div>
+        <nav class="hidden md:flex gap-6">
+          <a href="index.html" class="hover:text-orange-500">Home</a>
+          <a href="about.html" class="hover:text-orange-500">About</a>
+          <a href="menu.html" class="hover:text-orange-500">Menu</a>
+          <a href="reviews.html" class="hover:text-orange-500">Reviews</a>
+          <a href="blog.html" class="hover:text-orange-500">Blog</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="login.html" class="px-4 py-2 bg-orange-600 text-white rounded-full text-sm">Login</a>
+        <button id="orderNowTop" class="px-5 py-2 bg-gradient-to-r from-orange-500 to-yellow-400 text-white rounded-full font-semibold text-sm shadow">Order Now</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative bg-[url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1350&q=80')] bg-cover bg-center py-32">
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+    <div class="max-w-6xl mx-auto relative z-10 px-4 text-white flex flex-col md:flex-row items-center gap-10">
+      <div class="flex-1">
+        <h1 class="text-4xl md:text-5xl font-extrabold uppercase mb-4">An unforgettable burst of flavours</h1>
+        <p class="mb-6 max-w-xl">Indulge in a culinary experience that excites your senses and leaves you craving more. Every bite is crafted to perfection and delivered fast. Taste the difference today.</p>
+        <div class="flex gap-4">
+          <a href="order.html" target="_blank" class="px-6 py-3 bg-orange-500 hover:bg-orange-600 rounded-full font-semibold shadow">Order Now</a>
+          <a href="menu.html" class="px-6 py-3 border border-white rounded-full font-semibold hover:bg-white hover:text-gray-800 transition">View Menu</a>
+        </div>
+      </div>
+      <div class="flex-1">
+        <!-- Hero image placeholder -->
+        <img src="https://via.placeholder.com/450x350?text=Delicious+Food" alt="Delicious food" class="rounded-xl shadow-lg mx-auto">
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Popular Categories</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+        <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center">
+          <img src="https://images.pexels.com/photos/1566837/pexels-photo-1566837.jpeg?cs=srgb&dl=artesanal-pizza-cheese-close-up-1566837.jpg&fm=jpg" alt="Pizza" class="mb-2 rounded-full">
+          <div class="font-semibold">Pizza</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center">
+          <img src="https://wallpaperaccess.com/full/1184222.jpg" alt="Burgers" class="mb-2 rounded-full">
+          <div class="font-semibold">Burgers</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center">
+          <img src="https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_60,w_750,f_auto/11-Rajdhani-php2i5CmD" alt="Indian" class="mb-2 rounded-full">
+          <div class="font-semibold">Indian</div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 flex flex-col items-center">
+          <img src="https://recipes.net/wp-content/uploads/2022/07/indian-desserts.jpg" alt="Desserts" class="mb-2 rounded-full">
+          <div class="font-semibold">Desserts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="py-16 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold">Featured Dishes</h2>
+        <a href="menu.html" class="text-orange-600 font-semibold hover:underline">See all &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Dish Card -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://spicecravings.com/wp-content/uploads/2020/12/Paneer-kathi-Roll-Featured-1.jpg" alt="Dish 1" class="w-full object-cover">
+          <div class="p-4">
+            <h3 class="font-semibold text-lg">Spicy Paneer Wrap</h3>
+            <p class="text-sm text-gray-600 mt-1">Soft tortilla filled with spiced paneer and veggies.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">₹199</div>
+              <button class="px-4 py-2 bg-orange-500 text-white rounded-full text-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://www.amomstake.com/wp-content/uploads/2014/03/Veggie-Burger.jpg" alt="Dish 2" class="w-full object-cover">
+          <div class="p-4">
+            <h3 class="font-semibold text-lg">Classic Veg Burger</h3>
+            <p class="text-sm text-gray-600 mt-1">Juicy patty with fresh lettuce and cheese.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">₹149</div>
+              <button class="px-4 py-2 bg-orange-500 text-white rounded-full text-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.bepcXnRrP_W5dTQEaCl00AHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dish 3" class="w-full object-cover">
+          <div class="p-4">
+            <h3 class="font-semibold text-lg">Masala Dosa</h3>
+            <p class="text-sm text-gray-600 mt-1">Crispy dosa with spiced potato filling.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="font-bold">₹129</div>
+              <button class="px-4 py-2 bg-orange-500 text-white rounded-full text-sm">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USPs -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6">Why Choose Us?</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div class="p-6 bg-white rounded-lg shadow">
+          <div class="text-4xl mb-2">🥗</div>
+          <h3 class="font-semibold text-xl">Fresh Ingredients</h3>
+          <p class="mt-1 text-gray-600">We source and deliver only the freshest components in every meal.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow">
+          <div class="text-4xl mb-2">⚡</div>
+          <h3 class="font-semibold text-xl">Fast Delivery</h3>
+          <p class="mt-1 text-gray-600">Hot and on-time—right to your doorstep.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow">
+          <div class="text-4xl mb-2">💰</div>
+          <h3 class="font-semibold text-xl">Great Value</h3>
+          <p class="mt-1 text-gray-600">Delicious food without breaking the bank.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-16 bg-orange-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">How It Works</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="bg-white rounded-lg shadow p-6 flex flex-col items-center">
+          <div class="text-5xl mb-4">1</div>
+          <h4 class="font-semibold text-lg mb-2">Browse Menu</h4>
+          <p class="text-center text-gray-600">Choose from our wide selection of dishes and cuisines.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 flex flex-col items-center">
+          <div class="text-5xl mb-4">2</div>
+          <h4 class="font-semibold text-lg mb-2">Place Order</h4>
+          <p class="text-center text-gray-600">Add to cart, checkout, and confirm—easy and fast.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6 flex flex-col items-center">
+          <div class="text-5xl mb-4">3</div>
+          <h4 class="font-semibold text-lg mb-2">Delivered</h4>
+          <p class="text-center text-gray-600">Get it hot and fresh at your door.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOTIONS -->
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center gap-10 bg-gradient-to-r from-yellow-100 to-orange-50 rounded-xl shadow">
+      <div class="flex-1">
+        <h2 class="text-3xl font-bold mb-2">Special Offer</h2>
+        <p class="mb-4">Get <span class="text-orange-600 font-bold">20% off</span> on your first order. Use code <strong>WELCOME20</strong> at checkout.</p>
+        <a href="order.html" target="_blank" class="inline-block px-6 py-3 bg-orange-500 text-white rounded-full font-semibold">Order Now</a>
+      </div>
+      <div class="flex-1">
+        <img src="https://t3.ftcdn.net/jpg/01/13/20/06/360_F_113200603_LAttodswpi6ktbtYtepCelYPWT1Mtcl4.jpg" alt="Offer" class="rounded-lg shadow">
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-16 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-10">What Our Customers Say</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-center mb-3">
+            <div class="w-12 h-12 bg-orange-200 rounded-full flex items-center justify-center mr-3">A</div>
+            <div>
+              <div class="font-semibold">Anita</div>
+              <div class="text-xs text-gray-500">Verified buyer</div>
+            </div>
+          </div>
+          <div class="mb-2">
+            <span class="star">★★★★★</span>
+          </div>
+          <p class="text-gray-600">"Foodie’s delivery was super quick and the paneer wrap tasted amazing. Will order again!"</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-center mb-3">
+            <div class="w-12 h-12 bg-orange-200 rounded-full flex items-center justify-center mr-3">R</div>
+            <div>
+              <div class="font-semibold">Rohit</div>
+              <div class="text-xs text-gray-500">Repeat customer</div>
+            </div>
+          </div>
+          <div class="mb-2">
+            <span class="star">★★★★☆</span>
+          </div>
+          <p class="text-gray-600">"Great flavors, consistent quality. The app is smooth and easy to use."</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-center mb-3">
+            <div class="w-12 h-12 bg-orange-200 rounded-full flex items-center justify-center mr-3">S</div>
+            <div>
+              <div class="font-semibold">Swati</div>
+              <div class="text-xs text-gray-500">New customer</div>
+            </div>
+          </div>
+          <div class="mb-2">
+            <span class="star">★★★★★</span>
+          </div>
+          <p class="text-gray-600">"Loved the dosa! Delivery was warm and on time. Highly recommend."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <h3 class="font-bold text-xl mb-2">Foodie</h3>
+        <p class="text-sm">Delicious food delivered fast. Freshness and flavor in every bite—right to your doorstep.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Links</h4>
+        <ul class="space-y-1 text-sm">
+          <li><a href="index.html" class="hover:underline">Home</a></li>
+          <li><a href="menu.html" class="hover:underline">Menu</a></li>
+          <li><a href="about.html" class="hover:underline">About</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Contact</h4>
+        <p class="text-sm">Email: support@foodie.com</p>
+        <p class="text-sm">Phone: +91 98765 43210</p>
+        <div class="flex gap-3 mt-3">
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">IG</div>
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">FB</div>
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">TW</div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 text-center text-xs text-gray-400">
+      © 2025 Foodie. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Optional small script for top button -->
+  <script>
+    document.getElementById('orderNowTop').addEventListener('click', () => {
+      window.location.href = 'order.html'; // change to actual order/home page
+    });
+  </script>
+</body>
+</html>

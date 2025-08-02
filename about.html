@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Foodie Delivery — Reviews</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .star { color: #facc15; }
+    .bar-bg { background: #e5e7eb; }
+    .bar-fill { background: #f59e0b; }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+  <!-- NAV -->
+  <header class="bg-white shadow sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <div class="flex items-center gap-4">
+        <div class="text-2xl font-bold text-orange-600">FOODIE</div>
+        <nav class="hidden md:flex gap-6">
+          <a href="index.html" class="hover:text-orange-500">Home</a>
+          <a href="menu.html" class="hover:text-orange-500">Menu</a>
+          <a href="reviews.html" class="hover:text-orange-500 font-semibold">Reviews</a>
+          <a href="about.html" class="hover:text-orange-500">About</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="login.html" class="px-4 py-2 bg-orange-600 text-white rounded-full text-sm">Login</a>
+        <button class="px-5 py-2 bg-gradient-to-r from-orange-500 to-yellow-400 text-white rounded-full font-semibold text-sm shadow">Order Now</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SUMMARY + FILTER -->
+  <section class="py-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Aggregate summary -->
+      <div class="lg:col-span-2 bg-white rounded-xl shadow p-6" id="summary-box">
+        <div class="flex flex-col md:flex-row gap-6">
+          <div class="flex-shrink-0 flex flex-col items-center justify-center w-40">
+            <div class="text-6xl font-bold" id="avg-rating">4.5<span class="text-2xl">/5</span></div>
+            <div class="flex items-center gap-1 mt-1">
+              <div class="star text-xl" id="star-display">★★★★★</div>
+              <div class="text-sm text-gray-500 ml-2" id="review-count">(342 reviews)</div>
+            </div>
+            <div class="text-xs text-gray-600 mt-2">Based on verified orders</div>
+          </div>
+          <div class="flex-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Rating breakdown -->
+              <div>
+                <h4 class="font-semibold mb-2">Rating Breakdown</h4>
+                <div id="breakdown-bars" class="space-y-2">
+                  <!-- dynamically populated -->
+                </div>
+              </div>
+              <!-- Highlights -->
+              <div>
+                <h4 class="font-semibold mb-2">Highlights</h4>
+                <div class="flex flex-wrap gap-3 mb-3" id="highlight-tags">
+                  <!-- tags inserted dynamically -->
+                </div>
+                <div class="text-sm"><strong>Verified orders:</strong> <span id="verified-percent">89%</span></div>
+                <div class="text-sm mt-1"><strong>Avg. delivery time:</strong> <span id="avg-time">28 mins</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> 
+
+      <!-- Filter/sort sidebar -->
+      <aside class="bg-white rounded-xl shadow p-6">
+        <h3 class="text-lg font-semibold mb-3">Filter & Sort</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Sort By</label>
+            <select id="sort-select" class="w-full border rounded px-3 py-2 text-sm">
+              <option value="recent">Most Recent</option>
+              <option value="highest">Highest Rating</option>
+              <option value="lowest">Lowest Rating</option>
+              <option value="helpful">Most Helpful</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Rating</label>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" class="rating-filter" value="5" /> 5 stars & up
+              </label>
+              <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" class="rating-filter" value="4" /> 4 stars & up
+              </label>
+              <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" class="rating-filter" value="3" /> 3 stars & up
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" id="has-media" /> Has photo/video
+            </label>
+          </div>
+          <div>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" id="verified-only" /> Verified Order
+            </label>
+          </div>
+          <div>
+            <button id="clear-filters" class="w-full px-4 py-2 bg-gray-200 rounded-full text-sm">Clear Filters</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SUBMISSION + REVIEW LIST -->
+  <section class="max-w-7xl mx-auto px-4 space-y-10 pb-16">
+    <!-- Review Form -->
+    <div class="bg-white rounded-xl shadow p-6">
+      <h2 class="text-2xl font-bold mb-4">Write a Review</h2>
+      <form id="review-form" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <div>
+            <label class="block font-medium text-sm mb-1">Rating</label>
+            <div class="flex gap-1 text-2xl cursor-pointer" id="rating-input">
+              <span data-value="1">★</span>
+              <span data-value="2">★</span>
+              <span data-value="3">★</span>
+              <span data-value="4">★</span>
+              <span data-value="5">★</span>
+            </div>
+            <input type="hidden" name="rating" id="rating-value" value="5" />
+          </div>
+          <div>
+            <label class="block font-medium text-sm mb-1">Title (optional)</label>
+            <input type="text" placeholder="E.g., Delicious and quick!" class="w-full border rounded px-3 py-2" name="title" />
+          </div>
+          <div>
+            <label class="block font-medium text-sm mb-1">Your review</label>
+            <textarea rows="4" placeholder="How was your food?" class="w-full border rounded px-3 py-2" name="body"></textarea>
+          </div>
+          <div class="flex gap-4 flex-wrap">
+            <div>
+              <label class="block font-medium text-sm mb-1">Upload photos</label>
+              <input type="file" accept="image/*" multiple class="text-sm" name="media" disabled />
+              <div class="text-xs text-gray-500 mt-1">(stub - not uploaded anywhere)</div>
+            </div>
+            <div class="flex items-center gap-2 mt-6">
+              <input type="checkbox" id="anonymous" name="anonymous" />
+              <label for="anonymous" class="text-sm">Post anonymously</label>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-12 h-12 bg-orange-200 rounded-full flex items-center justify-center font-semibold">A</div>
+            <div>
+              <div class="font-semibold">Anita Sharma</div>
+              <div class="text-xs text-gray-500">Logged in user</div>
+            </div>
+          </div>
+          <div>
+            <label class="block font-medium text-sm mb-1">Order Items (optional)</label>
+            <div class="flex flex-col gap-2 text-sm">
+              <label><input type="checkbox" /> Spicy Paneer Wrap</label>
+              <label><input type="checkbox" /> Masala Dosa</label>
+              <label><input type="checkbox" /> Classic Veg Burger</label>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="px-6 py-3 bg-orange-500 text-white rounded-full font-semibold">Submit Review</button>
+            <button type="reset" class="px-6 py-3 border rounded-full font-semibold">Clear</button>
+          </div>
+          <div class="text-xs text-gray-500">
+            Reviews are moderated for authenticity. Please be honest and respectful.
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Reviews List -->
+    <div class="space-y-6" id="reviews-container">
+      <!-- dynamically filled -->
+    </div>
+
+    <!-- Pagination stub -->
+    <div class="flex justify-center mt-6" id="pagination">
+      <!-- can implement real pagination as needed -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white py-12 mt-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <h3 class="font-bold text-xl mb-2">Foodie</h3>
+        <p class="text-sm">Delicious food delivered fast. Freshness and flavor in every bite—right to your doorstep.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Quick Links</h4>
+        <ul class="space-y-1 text-sm">
+          <li><a href="index.html" class="hover:underline">Home</a></li>
+          <li><a href="menu.html" class="hover:underline">Menu</a></li>
+          <li><a href="about.html" class="hover:underline">About</a></li>
+          <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Contact</h4>
+        <p class="text-sm">Email: support@foodie.com</p>
+        <p class="text-sm">Phone: +91 98765 43210</p>
+        <div class="flex gap-3 mt-3">
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">IG</div>
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">FB</div>
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">TW</div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 text-center text-xs text-gray-400">
+      © 2025 Foodie. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- JavaScript for interactivity -->
+  <script>
+    // Sample review data
+    let reviews = [
+      {
+        id: 1,
+        name: "Rohit Verma",
+        avatar: "R",
+        verified: true,
+        rating: 4,
+        date: new Date(Date.now() - 3 * 24*60*60*1000), // 3 days ago
+        title: "",
+        body: "Loved the masala dosa—crispy edges and the chutney had just the right kick. Delivery was on time.",
+        orderValue: 249,
+        tags: ["Veg"],
+        helpful: 34,
+        businessReply: "So glad you enjoyed it, Rohit! We'll keep the dosa crispy and the chutney zesty. 🍽",
+        hasMedia: false
+      },
+      {
+        id: 2,
+        name: "Swati Kapoor",
+        avatar: "S",
+        verified: false,
+        rating: 5,
+        date: new Date(Date.now() - 7 * 24*60*60*1000), // 1 week
+        title: "",
+        body: "Paneer wrap was flavorful, and the packaging kept everything intact. Will order again!",
+        orderValue: 149,
+        tags: ["Fast Delivery"],
+        helpful: 18,
+        businessReply: "",
+        hasMedia: false
+      },
+      {
+        id: 3,
+        name: "Anita Sharma",
+        avatar: "A",
+        verified: true,
+        rating: 5,
+        date: new Date(Date.now() - 1 * 24*60*60*1000), // 1 day
+        title: "Excellent!",
+        body: "The veg burger was juicy and the combo had great value. Delivery boy was courteous.",
+        orderValue: 349,
+        tags: ["Veg", "Value"],
+        helpful: 12,
+        businessReply: "",
+        hasMedia: true
+      }
+    ];
+
+    const reviewsContainer = document.getElementById("reviews-container");
+    const sortSelect = document.getElementById("sort-select");
+    const ratingFilters = Array.from(document.querySelectorAll(".rating-filter"));
+    const hasMediaCheckbox = document.getElementById("has-media");
+    const verifiedOnlyCheckbox = document.getElementById("verified-only");
+    const clearFiltersBtn = document.getElementById("clear-filters");
+
+    const avgRatingEl = document.getElementById("avg-rating");
+    const starDisplayEl = document.getElementById("star-display");
+    const reviewCountEl = document.getElementById("review-count");
+    const breakdownBarsEl = document.getElementById("breakdown-bars");
+    const highlightTagsEl = document.getElementById("highlight-tags");
+    const verifiedPercentEl = document.getElementById("verified-percent");
+    const avgTimeEl = document.getElementById("avg-time");
+
+    function calculateSummary() {
+      if (reviews.length === 0) return;
+      const total = reviews.reduce((sum, r) => sum + r.rating, 0);
+      const avg = (total / reviews.length).toFixed(1);
+      avgRatingEl.innerHTML = $[avg];{<span class="text-2xl">/5</span>};
+      // stars (rounded)
+      const rounded = Math.round(avg);
+      starDisplayEl.textContent = "★★★★★".slice(0, rounded) + "☆☆☆☆☆".slice(0, 5 - rounded);
+      reviewCountEl.textContent = $[reviews.length]; reviews;
+
+      // breakdown
+      const counts = [0,0,0,0,0];
+      reviews.forEach(r => {
+        if (r.rating >=1 && r.rating <=5) counts[r.rating -1]++;
+      });
+      const breakdownHTML = counts.map((c,i) => {
+        const percent = reviews.length ? Math.round((c / reviews.length)*100) : 0;
+        return `
+          <div class="flex items-center gap-3">
+            <div class="w-12 text-sm">${5 - i} stars</div>
+            <div class="flex-1 h-3 rounded overflow-hidden bar-bg">
+              <div class="h-3 bar-fill" style="width:${percent}%;"></div>
+            </div>
+            <div class="w-10 text-sm text-right">${percent}%</div>
+          </div>
+        `;
+      }).join("");
+      breakdownBarsEl.innerHTML = breakdownHTML;
+
+      // highlights (simple frequent tag extraction)
+      const tagCounts = {};
+      reviews.forEach(r => {
+        r.tags.forEach(t => {
+          tagCounts[t] = (tagCounts[t] || 0) + 1;
+        });
+      });
+      const sortedTags = Object.entries(tagCounts).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+      highlightTagsEl.innerHTML = sortedTags.slice(0,4).map(t=><span class="px-3 py-1 bg-${getTagColor(t)}-100 text-${getTagColor(t)}-800 rounded-full text-xs">${t}</span>).join(" ");
+      // verified %
+      const verifiedCount = reviews.filter(r=> r.verified).length;
+      verifiedPercentEl.textContent = reviews.length ? Math.round((verifiedCount / reviews.length)*100) + "%" : "0%";
+      // avg time static for demo
+      avgTimeEl.textContent = "28 mins";
+    }
+
+    function getTagColor(tag) {
+      // very basic mapping
+      if (tag.toLowerCase().includes("veg")) return "green";
+      if (tag.toLowerCase().includes("fast")) return "blue";
+      if (tag.toLowerCase().includes("value")) return "yellow";
+      return "orange";
+    }
+
+    function renderReviews() {
+      let filtered = [...reviews];
+
+      // rating filters
+      const activeRatings = ratingFilters.filter(f => f.checked).map(f => parseInt(f.value));
+      if (activeRatings.length) {
+        filtered = filtered.filter(r => activeRatings.some(min => r.rating >= min));
+      }
+
+      if (hasMediaCheckbox.checked) {
+        filtered = filtered.filter(r => r.hasMedia);
+      }
+      if (verifiedOnlyCheckbox.checked) {
+        filtered = filtered.filter(r => r.verified);
+      }
+
+      // sort
+      const sortVal = sortSelect.value;
+      if (sortVal === "recent") {
+        filtered.sort((a,b)=> b.date - a.date);
+      } else if (sortVal === "highest") {
+        filtered.sort((a,b)=> b.rating - a.rating);
+      } else if (sortVal === "lowest") {
+        filtered.sort((a,b)=> a.rating - b.rating);
+      } else if (sortVal === "helpful") {
+        filtered.sort((a,b)=> b.helpful - a.helpful);
+      }
+
+      // render
+      reviewsContainer.innerHTML = filtered.map(r => `
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-start">
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-lg font-bold">${r.avatar}</div>
+              <div>
+                <div class="font-semibold">${r.name} <span class="text-xs text-gray-500">· ${r.verified ? "Verified buyer" : ""} · ${timeAgo(r.date)}</span></div>
+                <div class="flex items-center gap-2 mt-1">
+                  <div class="star">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div>
+                  ${r.tags.map(t=><div class="text-xs px-2 py-1 bg-${getTagColor(t)}-100 rounded-full">${t}</div>).join(" ")}
+                </div>
+              </div>
+            </div>
+            <div class="text-sm font-medium">₹${r.orderValue} order</div>
+          </div>
+          <div class="mt-3">
+            ${r.title ? <div class="font-semibold mb-1">${r.title}</div> : ""}
+            <p>${r.body}</p>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-3 text-xs text-gray-600">
+            <button class="hover:underline">Helpful (${r.helpful})</button>
+            <button class="hover:underline">Reply</button>
+            <button class="hover:underline">Report</button>
+          </div>
+          ${r.businessReply ? `
+            <div class="mt-4 bg-gray-50 p-4 rounded border-l-4 border-orange-400">
+              <div class="text-xs font-semibold">Response from Foodie</div>
+              <div class="text-sm">${r.businessReply}</div>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+
+      // update summary based on filtered? keep summary of all original reviews
+      calculateSummary();
+    }
+
+    function timeAgo(date) {
+      const diff = Date.now() - date;
+      const days = Math.floor(diff / (1000*60*60*24));
+      if (days === 0) return "Today";
+      if (days === 1) return "1 day ago";
+      return $[days]; days ;ago;
+    }
+
+    // event listeners
+    [sortSelect, hasMediaCheckbox, verifiedOnlyCheckbox, ...ratingFilters].forEach(el => {
+      el.addEventListener("change", renderReviews);
+    });
+    clearFiltersBtn.addEventListener("click", () => {
+      ratingFilters.forEach(f => f.checked = false);
+      hasMediaCheckbox.checked = false;
+      verifiedOnlyCheckbox.checked = false;
+      sortSelect.value = "recent";
+      renderReviews();
+    });
+
+    // rating input UI
+    document.querySelectorAll("#rating-input span").forEach(s => {
+      s.addEventListener("click", () => {
+        const val = parseInt(s.dataset.value);
+        document.getElementById("rating-value").value = val;
+        document.querySelectorAll("#rating-input span").forEach(x => {
+          x.style.opacity = x.dataset.value <= val ? "1" : "0.3";
+        });
+      });
+    });
+
+    // submit form
+    document.getElementById("review-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const newReview = {
+        id: Date.now(),
+        name: "You",
+        avatar: "Y",
+        verified: true,
+        rating: parseInt(formData.get("rating")) || 5,
+        date: new Date(),
+        title: formData.get("title") || "",
+        body: formData.get("body") || "",
+        orderValue: 0,
+        tags: [],
+        helpful: 0,
+        businessReply: "",
+        hasMedia: false,
+      };
+      if (formData.get("anonymous")) newReview.name = "Anonymous";
+      reviews.unshift(newReview);
+      form.reset();
+      document.getElementById("rating-value").value = 5;
+      document.querySelectorAll("#rating-input span").forEach(x => x.style.opacity = "1");
+      renderReviews();
+      alert("Review submitted (client-side demo only).");
+    });
+
+    // initial render
+    calculateSummary();
+    renderReviews();
+  </script>
+</body>
+</html>

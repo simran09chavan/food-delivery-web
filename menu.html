@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Foodie Delivery — Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .badge { font-size: 10px; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .cart-badge { background: #f87171; }
+  </style>
+  <!-- SEO structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "name": "Foodie Menu",
+    "hasMenuSection": [
+      {
+        "@type": "MenuSection",
+        "name": "Featured Combos",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "Family Combo",
+            "description": "Feeds 4 with sides & drinks.",
+            "offers": {
+              "@type": "Offer",
+              "price": "799",
+              "priceCurrency": "INR"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-4">
+        <div class="text-2xl font-bold text-orange-600">FOODIE</div>
+        <nav class="hidden md:flex gap-6 text-sm">
+          <a href="index.html" class="hover:text-orange-500">Home</a>
+          <a href="menu.html" class="font-semibold hover:text-orange-500">Menu</a>
+          <a href="about.html" class="hover:text-orange-500">About</a>
+          <a href="reviews.html" class="hover:text-orange-500">Reviews</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="login.html" class="px-3 py-2 bg-orange-600 text-white rounded-full text-xs">Login</a>
+        <button class="px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-400 text-white rounded-full text-sm shadow">Order Now</button>
+        <div class="relative">
+          <button id="cart-toggle" class="relative">
+            🛒 <span id="cart-count" class="absolute -top-2 -right-3 bg-red-600 text-white text-xs rounded-full px-2">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search / Filters / Sort -->
+  <section class="py-8">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-5 gap-8">
+      <!-- Filters -->
+      <aside class="lg:col-span-1 space-y-6">
+        <div class="bg-white rounded-xl shadow p-5">
+          <h3 class="font-semibold mb-3">Search</h3>
+          <input id="search-input" type="text" placeholder="Search dishes..." class="w-full border rounded px-3 py-2" />
+        </div>
+        <div class="bg-white rounded-xl shadow p-5">
+          <h3 class="font-semibold mb-3">Categories</h3>
+          <div class="flex flex-col gap-2">
+            <label><input type="checkbox" class="category-filter" value="Indian" checked /> Indian</label>
+            <label><input type="checkbox" class="category-filter" value="Burgers" checked /> Burgers</label>
+            <label><input type="checkbox" class="category-filter" value="Wraps" checked /> Wraps</label>
+            <label><input type="checkbox" class="category-filter" value="Desserts" checked /> Desserts</label>
+            <label><input type="checkbox" class="category-filter" value="Combos" checked /> Combos</label>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-5">
+          <h3 class="font-semibold mb-3">Dietary</h3>
+          <div class="flex flex-col gap-2">
+            <label><input type="checkbox" class="diet-filter" value="Veg" checked /> Veg</label>
+            <label><input type="checkbox" class="diet-filter" value="Non-Veg" checked /> Non-Veg</label>
+            <label><input type="checkbox" class="diet-filter" value="Spicy" /> Spicy</label>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-5">
+          <h3 class="font-semibold mb-3">Sort</h3>
+          <select id="sort-select" class="w-full border rounded px-3 py-2 text-sm">
+            <option value="popular">Popular</option>
+            <option value="price_low">Price: Low to High</option>
+            <option value="price_high">Price: High to Low</option>
+            <option value="rating">Rating</option>
+            <option value="new">New</option>
+          </select>
+        </div>
+        <div>
+          <button id="clear-filters" class="w-full px-4 py-2 bg-gray-200 rounded-full text-sm">Clear All</button>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="lg:col-span-4 space-y-10">
+        <!-- Featured Combos -->
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">Featured Combos</h2>
+            <div class="text-sm text-orange-600 font-semibold">Save more</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Combo card -->
+            <div class="bg-white rounded-xl shadow overflow-hidden flex flex-col md:flex-row">
+              <img src="https://tikkantandoor.com.au/wp-content/uploads/2023/08/3.jpg" alt="Family Combo" class="w-full md:w-1/2 object-cover h-48">
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xl font-semibold">Family Combo</h3>
+                    <p class="text-sm text-gray-600">Feeds 4 with sides & drinks.</p>
+                  </div>
+                  <div class="text-lg font-bold">₹799</div>
+                </div>
+                <div class="mt-2 flex gap-2">
+                  <span class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded-full">Veg</span>
+                  <span class="text-xs px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full">Best Value</span>
+                </div>
+                <div class="mt-auto flex gap-3 items-center">
+                  <button class="px-5 py-2 bg-orange-500 text-white rounded-full text-sm" data-add="combo_family">Add All</button>
+                  <div class="text-xs text-gray-500">Includes: Paneer Wrap, Veg Burger, Masala Dosa, Drink</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow overflow-hidden flex flex-col md:flex-row">
+              <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=400&q=80" alt="Burger & Fries" class="w-full md:w-1/2 object-cover h-48">
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xl font-semibold">Burger & Fries Combo</h3>
+                    <p class="text-sm text-gray-600">Classic combo with drink.</p>
+                  </div>
+                  <div class="text-lg font-bold">₹349</div>
+                </div>
+                <div class="mt-2 flex gap-2">
+                  <span class="text-xs px-2 py-1 bg-red-100 text-red-800 rounded-full">Non-Veg</span>
+                  <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full">Popular</span>
+                </div>
+                <div class="mt-auto flex gap-3 items-center">
+                  <button class="px-5 py-2 bg-orange-500 text-white rounded-full text-sm" data-add="combo_burger">Add All</button>
+                  <div class="text-xs text-gray-500">Includes: Veg Burger, Fries, Drink</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Items -->
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold">All Dishes</h2>
+            <div class="text-sm text-gray-600" id="result-summary">Showing 0 items</div>
+          </div>
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- inserted by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart summary (desktop) -->
+      <aside class="hidden lg:block sticky top-24 lg:col-span-1">
+        <div class="bg-white rounded-xl shadow p-6 space-y-4">
+          <h3 class="text-xl font-bold mb-2">Your Cart</h3>
+          <div id="cart-items" class="space-y-3">
+            <div class="text-sm text-gray-500">No items yet.</div>
+          </div>
+          <div class="border-t pt-4 flex justify-between">
+            <div class="font-semibold">Subtotal</div>
+            <div class="font-bold" id="cart-subtotal">₹0</div>
+          </div>
+          <div>
+            <input type="text" placeholder="Promo code" class="w-full border rounded-full px-4 py-2 mb-2 text-sm" />
+            <button id="checkout-btn" class="w-full px-4 py-3 bg-orange-500 text-white rounded-full font-semibold">Checkout</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Mobile sticky cart bar -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white shadow-md p-3 flex justify-between items-center lg:hidden border-t">
+    <div>
+      <div class="text-sm font-semibold">Cart: <span id="mobile-cart-count">0</span> items</div>
+      <div class="text-xs text-gray-600">Subtotal: <span id="mobile-cart-subtotal">₹0</span></div>
+    </div>
+    <button class="px-6 py-3 bg-orange-500 text-white rounded-full font-semibold">Checkout</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white py-12 mt-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <h3 class="font-bold text-xl mb-2">Foodie</h3>
+        <p class="text-sm">Delicious food delivered fast. Freshness and flavor in every bite—right to your doorstep.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Explore</h4>
+        <ul class="space-y-1 text-sm">
+          <li><a href="index.html" class="hover:underline">Home</a></li>
+          <li><a href="menu.html" class="hover:underline">Menu</a></li>
+          <li><a href="about.html" class="hover:underline">About</a></li>
+          <li><a href="reviews.html" class="hover:underline">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Support</h4>
+        <p class="text-sm mb-1">Email: support@foodie.com</p>
+        <p class="text-sm mb-1">Phone: +91 98765 43210</p>
+        <div class="flex gap-3 mt-3">
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">IG</div>
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">FB</div>
+          <div class="w-8 h-8 bg-gray-700 flex items-center justify-center rounded-full">TW</div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 text-center text-xs text-gray-400">
+      © 2025 Foodie. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- JavaScript for interactivity -->
+  <script>
+    // Sample menu data
+    const menuItems = [
+      {
+        id: "dish1",
+        name: "Spicy Paneer Wrap",
+        description: "Soft tortilla filled with spiced paneer and veggies.",
+        price: 199,
+        categories: ["Wraps", "Indian"],
+        dietary: ["Veg", "Spicy"],
+        rating: 4.5,
+        reviews: 120,
+        image: "https://foodcoordinates.com/wp-content/uploads/2018/09/paneer_tikka_wraps-1.jpg",
+        available: true,
+        prepTime: 15,
+        tags: ["Trending"],
+      },
+      {
+        id: "dish2",
+        name: "Classic Veg Burger",
+        description: "Juicy patty with fresh lettuce and cheese.",
+        price: 149,
+        categories: ["Burgers"],
+        dietary: ["Veg"],
+        rating: 4.2,
+        reviews: 98,
+        image: "https://www.noracooks.com/wp-content/uploads/2023/04/veggie-burgers-1-2.jpg",
+        available: true,
+        prepTime: 10,
+        tags: ["Best Seller"],
+      },
+      {
+        id: "dish3",
+        name: "Masala Dosa",
+        description: "Crispy dosa with spiced potato filling.",
+        price: 129,
+        categories: ["Indian"],
+        dietary: ["Veg"],
+        rating: 4.9,
+        reviews: 210,
+        image: "https://th.bing.com/th/id/R.2fb804b3b8479fe338737e8b26fa6334?rik=s0dr0dR%2f3BxOcg&riu=http%3a%2f%2f1.bp.blogspot.com%2f-uoVDv32Mxd8%2fVBKzjO2CAQI%2fAAAAAAAAAHc%2fHBvjaa3jH54%2fs1600%2fMasala-Dosa-.jpg&ehk=KSX9n7eiokfgWL3cIZj28UEFeE9o99o3N2vYFUxh0MA%3d&risl=&pid=ImgRaw&r=0",
+        available: true,
+        prepTime: 12,
+        tags: [],
+      },
+      {
+        id: "dish4",
+        name: "Chocolate Brownie",
+        description: "Warm fudgy brownie with chocolate drizzle.",
+        price: 99,
+        categories: ["Desserts"],
+        dietary: ["Veg"],
+        rating: 4.7,
+        reviews: 67,
+        image: "https://krystelscooking.com/wp-content/uploads/2024/11/fudgebrownies1.png",
+        available: true,
+        prepTime: 5,
+        tags: ["New"],
+      },
+      {
+        id: "dish5",
+        name: "Paneer Burger",
+        description: "Grilled paneer with special sauce and veggies.",
+        price: 179,
+        categories: ["Burgers"],
+        dietary: ["Veg"],
+        rating: 4.3,
+        reviews: 54,
+        image: "https://mcdonaldsblog.in/wp-content/uploads/2016/06/mcspicy-paneer-1-1.jpg",
+        available: false,
+        prepTime: 0,
+        tags: ["Sold Out"],
+      }
+    ];
+
+    let cart = {};
+
+    // DOM refs
+    const menuGrid = document.getElementById("menu-grid");
+    const searchInput = document.getElementById("search-input");
+    const categoryFilters = Array.from(document.querySelectorAll(".category-filter"));
+    const dietFilters = Array.from(document.querySelectorAll(".diet-filter"));
+    const sortSelect = document.getElementById("sort-select");
+    const clearFiltersBtn = document.getElementById("clear-filters");
+    const resultSummary = document.getElementById("result-summary");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartSubtotalEl = document.getElementById("cart-subtotal");
+    const cartCountEl = document.getElementById("cart-count");
+    const mobileCartCount = document.getElementById("mobile-cart-count");
+    const mobileCartSubtotal = document.getElementById("mobile-cart-subtotal");
+
+    function formatPrice(p) { return Rs.Rs[p] };
+
+    function renderMenu() {
+      let filtered = [...menuItems];
+      const query = searchInput.value.trim().toLowerCase();
+      if (query) {
+        filtered = filtered.filter(i => i.name.toLowerCase().includes(query) || i.description.toLowerCase().includes(query));
+      }
+      const selectedCats = categoryFilters.filter(f => f.checked).map(f => f.value);
+      filtered = filtered.filter(i => i.categories.some(c => selectedCats.includes(c)));
+      const selectedDiets = dietFilters.filter(f => f.checked).map(f => f.value);
+      if (selectedDiets.length) {
+        filtered = filtered.filter(i => i.dietary.some(d => selectedDiets.includes(d)));
+      }
+
+      // sort
+      const sortVal = sortSelect.value;
+      if (sortVal === "price_low") filtered.sort((a,b)=> a.price - b.price);
+      else if (sortVal === "price_high") filtered.sort((a,b)=> b.price - a.price);
+      else if (sortVal === "rating") filtered.sort((a,b)=> b.rating - a.rating);
+      else if (sortVal === "new") filtered = filtered; // stub
+      else if (sortVal === "popular") filtered.sort((a,b)=> b.reviews - a.reviews);
+
+      resultSummary.textContent = Showing;$[filtered.length]; item$[filtered.length !== 1 ? "s" : ""];
+      // helper to escape HTML to prevent XSS if item data is untrusted
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+menuGrid.innerHTML = filtered.map(item => {
+  const soldOutBadge = !item.available
+    ? <div class="absolute inset-0 bg-white/80 flex items-center justify-center font-bold text-gray-700 pointer-events-none">Sold Out</div>
+    : "";
+
+  const tagBadges = (item.tags || []).map(t => {
+    let classes = "px-2 py-1 text-xs font-semibold rounded-full ";
+    switch (t) {
+      case "New":
+        classes += "bg-green-100 text-green-800";
+        break;
+      case "Best Seller":
+        classes += "bg-yellow-100 text-yellow-800";
+        break;
+      case "Trending":
+        classes += "bg-blue-100 text-blue-800";
+        break;
+      case "Sold Out":
+        classes += "bg-gray-300 text-gray-700";
+        break;
+      default:
+        classes += "bg-gray-100 text-gray-800";
+    }
+    return <div class="${classes}">${escapeHtml(t)}</div>;
+  }).join("");
+
+  return `
+    <div class="bg-white rounded-xl shadow overflow-hidden flex flex-col">
+      <div class="relative">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-full h-48 object-cover">
+        ${soldOutBadge}
+        <div class="absolute top-2 left-2 flex flex-wrap gap-1">
+          ${tagBadges}
+        </div>
+      </div>
+      <div class="p-4 flex-1 flex flex-col">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-lg font-semibold">${escapeHtml(item.name)}</h3>
+          ${item.price != null ? <span class="text-sm font-medium">${escapeHtml(item.price)}</span> : ""}
+        </div>
+        ${item.description ? <p class="text-sm text-gray-600 flex-1">${escapeHtml(item.description)}</p> : <div class="flex-1"></div>}
+        <div class="mt-4 flex items-center justify-between">
+          <button
+            class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50"
+            ${!item.available ? "disabled" : ""}
+            aria-label="${!item.available ? "Unavailable" : "Add to cart"}"
+          >
+            ${item.available ? "Add to Cart" : "Unavailable"}
+          </button>
+          ${item.currency ? <span class="text-sm font-bold">${escapeHtml(item.currency)}</span> : ""}
+        </div>
+      </div>
+    </div>
+  `;
+}).join("");
+              // reuse from before
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function renderRating(rating, reviews) {
+  const fullStars = Math.floor(rating);
+  const halfStar = rating % 1 >= 0.5 ? "½" : "";
+  return $["★".repeat(fullStars)];$[halfStar] ;<span class="ml-1 text-xs text-gray-500">(${escapeHtml(reviews)})</span>;
+}
+
+function renderDietaryTags(dietary = []) {
+  return (dietary || [])
+    .map(d => <div class="text-xs px-2 py-1 bg-gray-100 rounded-full">${escapeHtml(d)}</div>)
+    .join(" ");
+}
+
+function renderMenu() {
+  const filtered = applyFilters(menuItems); // assume this exists
+  menuGrid.innerHTML = filtered
+    .map(item => {
+      const prepTimeHtml = item.prepTime
+        ? <div class="text-xs text-gray-500">Ready in ${escapeHtml(item.prepTime)} mins</div>
+        : "";
+      return `
+        <div class="bg-white rounded-xl shadow overflow-hidden flex flex-col">
+          <div class="p-4 flex justify-between items-start">
+            <div>
+              <h3 class="font-semibold text-lg">${escapeHtml(item.name)}</h3>
+              <p class="text-sm text-gray-600 mt-1">${escapeHtml(item.description)}</p>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-lg">${escapeHtml(formatPrice(item.price))}</div>
+              ${prepTimeHtml}
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <div class="mt-2 flex items-center gap-2 flex-wrap">
+              <div class="flex items-center text-yellow-500 text-sm">
+                ${renderRating(item.rating, item.reviews)}
+              </div>
+              ${renderDietaryTags(item.dietary)}
+            </div>
+            <div class="mt-4 flex gap-3 flex-wrap">
+              <button
+                ${!item.available ? 'disabled' : ''}
+                class="px-4 py-2 bg-orange-500 text-white rounded-full text-sm disabled:opacity-50"
+                data-add="${escapeHtml(item.id)}"
+                aria-label="${item.available ? "Add to cart" : "Unavailable"}"
+              >
+                ${item.available ? "Add to Cart" : "Unavailable"}
+              </button>
+              <button class="text-sm underline" type="button">Customize</button>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function updateCartUI() {
+  const entries = Object.values(cart);
+  if (entries.length === 0) {
+    cartItemsEl.innerHTML = <div class="text-sm text-gray-500">No items yet.</div>;
+  } else {
+    cartItemsEl.innerHTML = entries
+      .map(c => {
+        const lineTotal = c.price * c.qty;
+        return `
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex gap-3">
+              <div class="w-10 h-10 bg-gray-100 rounded flex items-center justify-center text-xs">
+                ${escapeHtml(c.name)}
+              </div>
+              <div>
+                <div class="font-semibold text-sm">${escapeHtml(c.name)}</div>
+                <div class="text-xs text-gray-500">Qty: ${escapeHtml(c.qty)}</div>
+              </div>
+            </div>
+            <div class="text-sm font-medium">${escapeHtml(formatPrice(lineTotal))}</div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+  const subtotal = entries.reduce((sum, c) => sum + c.price * c.qty, 0);
+  cartSubtotalEl.textContent = formatPrice(subtotal);
+  const totalQty = entries.reduce((sum, c) => sum + c.qty, 0);
+  cartCountEl.textContent = totalQty;
+  mobileCartCount.textContent = totalQty;
+  mobileCartSubtotal.textContent = formatPrice(subtotal);
+}
+
+// add to cart handler
+document.body.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if (add) {
+    const key = add.getAttribute("data-add");
+    if (!key) return;
+
+    // handle combos
+    if (key === "combo_family") {
+      ["dish1", "dish2", "dish3"].forEach(id => {
+        const item = menuItems.find(m => m.id === id);
+        if (!item) return;
+        if (!cart[id]) cart[id] = { ...item, qty: 0 };
+        cart[id].qty += 1;
+      });
+    } else if (key === "combo_burger") {
+      const item = menuItems.find(m => m.id === "dish2");
+      if (item) {
+        if (!cart[item.id]) cart[item.id] = { ...item, qty: 0 };
+        cart[item.id].qty += 1;
+      }
+      // stub: could add fries/drink similarly
+    } else {
+      const item = menuItems.find(m => m.id === key);
+      if (!item) return;
+      if (!cart[item.id]) cart[item.id] = { ...item, qty: 0 };
+      cart[item.id].qty += 1;
+    }
+    updateCartUI();
+  }
+});
+
+// filters & events
+[searchInput, sortSelect, clearFiltersBtn, ...categoryFilters, ...dietFilters].forEach(el => {
+  if (!el) return;
+  el.addEventListener("input", renderMenu);
+  el.addEventListener("change", renderMenu);
+});
+clearFiltersBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  categoryFilters.forEach(f => (f.checked = true));
+  dietFilters.forEach(f => (f.checked = true));
+  sortSelect.value = "popular";
+  renderMenu();
+});
+
+// initial render
+renderMenu();
+updateCartUI();
+    }
